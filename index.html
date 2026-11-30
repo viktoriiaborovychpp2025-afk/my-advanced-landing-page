@@ -64,6 +64,14 @@
         font-size: 18px;
         font-weight: 700;
       }
+      .fancybox__slide .fancybox__image {
+        width: auto;
+        height: auto;
+        max-width: min(calc(100vw - 2rem), 800px);
+        max-height: calc(100vh - 13rem);
+        max-height: calc(100dvh - 13rem);
+        object-fit: contain;
+      }
     </style>
 </head>
 <body>
@@ -957,7 +965,7 @@
           },
         },
         Captions: {
-          placement: 'bottom',
+          type: 'classic',
         },
       });
     </script>
