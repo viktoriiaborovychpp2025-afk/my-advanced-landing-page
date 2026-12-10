@@ -892,12 +892,18 @@
 
   <script>
     window.addEventListener("DOMContentLoaded", () => {
-      new Typed('#typed-text', {
+      const initializeTyped = () => new Typed('#typed-text', {
         strings: ['швидка самодопомога', 'тиша і рівновага', 'підтримка щодня'],
         typeSpeed: 50,
         backSpeed: 30,
         loop: true,
       });
+
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(initializeTyped, { timeout: 1500 });
+      } else {
+        window.setTimeout(initializeTyped, 0);
+      }
 
       const pendingScripts = new Map();
       const loadScript = (src) => {
