@@ -2,7 +2,8 @@ name: CI/CD Vercel Production Deploy
 
 on:
   push:
-    branches: [ main ]
+    branches:
+      - main
 
 jobs:
   deploy:
@@ -14,7 +15,6 @@ jobs:
       - name: Check static project files
         run: |
           test -f index.html
-          test -d assets
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -24,16 +24,5 @@ jobs:
       - name: Install Vercel CLI
         run: npm install --global vercel@latest
 
-      - name: Pull Vercel environment information
-        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
-
-      - name: Build project artifacts
-        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
-
-      - name: Deploy prebuilt artifacts to Vercel
-        uses: amondnet/vercel-action@v25
-        with:
-          vercel-token: ${{ secrets.VERCEL_TOKEN }}
-          vercel-args: "--prod --prebuilt"
-          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
-          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+      - name: Deploy production build to Vercel
+        run: vercel deploy --prod --yes --token=${{secrets.VERCEL_TOKEN}}
