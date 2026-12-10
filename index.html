@@ -6,73 +6,44 @@
   <meta name="description" content="Спокій розуму — простір для вашого спокою та самопідтримки.">
   <title>Спокій розуму</title>
   
-  <!-- Підключення шрифту Google Sans -->
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
-
-    body {
-      font-family: 'Google Sans', Arial, sans-serif;
-    }
-  </style>
+  <!-- Шрифт завантажується окремо, без @import у CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link
+    rel="preload"
+    as="style"
+    href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap"
+    onload="this.onload=null;this.rel='stylesheet'"
+  >
+  <noscript>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap"
+    >
+  </noscript>
+  <link rel="preload" as="image" href="assets/images/hero_bg.webp" type="image/webp" fetchpriority="high">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Підключення іконкового шрифту FontAwesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Некритичні vendor-стилі не блокують перший рендер -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  </noscript>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  </noscript>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
+  </noscript>
 
   <!-- Підключення основних стилів проєкту -->
   <link rel="stylesheet" href="css/style.css">
 
-  <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css"
-    />
-    <style>
-      .reviews-swiper .swiper-pagination-bullet {
-        background-color: #9EAC9C;
-        opacity: 0.4;
-        transition: all 0.2s ease;
-      }
-      .reviews-swiper .swiper-pagination-bullet-active {
-        background-color: #526B5A;
-        opacity: 1;
-        transform: scale(1.25);
-      }
-      .reviews-swiper .swiper-button-prev,
-      .reviews-swiper .swiper-button-next {
-        top: calc(50% + 24px);
-        width: 44px;
-        height: 44px;
-        border-radius: 9999px;
-        background-color: #ffffff;
-        color: #526B5A;
-        box-shadow: 0 4px 12px rgba(82, 107, 90, 0.18);
-        transition: background-color 0.2s ease, color 0.2s ease;
-      }
-      .reviews-swiper .swiper-button-prev:hover,
-      .reviews-swiper .swiper-button-next:hover {
-        background-color: #526B5A;
-        color: #ffffff;
-      }
-      .reviews-swiper .swiper-button-prev::after,
-      .reviews-swiper .swiper-button-next::after {
-        font-size: 18px;
-        font-weight: 700;
-      }
-      .fancybox__slide .fancybox__image {
-        width: auto;
-        height: auto;
-        max-width: min(calc(100vw - 2rem), 800px);
-        max-height: calc(100vh - 13rem);
-        max-height: calc(100dvh - 13rem);
-        object-fit: contain;
-      }
-    </style>
 </head>
 <body>
   <!-- Посилання для пропуску навігації (WCAG 2.4.1) -->
@@ -114,15 +85,15 @@
         id="primary-navigation"
         aria-label="Основна навігація"
       >
-        <a class="rounded-2xs py-2 transition-colors hover:text-[#9DB5C6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9DB5C6]" href="#benefits">Переваги</a>
-        <a class="rounded-2xs py-2 transition-colors hover:text-[#9DB5C6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9DB5C6]" href="#tools">Послуги</a>
-        <a class="rounded-2xs py-2 transition-colors hover:text-[#9DB5C6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9DB5C6]" href="#about">Про нас</a>
+        <a class="rounded-2xs py-2 transition-colors hover:text-[#526B5A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#526B5A]" href="#benefits">Переваги</a>
+        <a class="rounded-2xs py-2 transition-colors hover:text-[#526B5A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#526B5A]" href="#tools">Послуги</a>
+        <a class="rounded-2xs py-2 transition-colors hover:text-[#526B5A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#526B5A]" href="#about">Про нас</a>
 
         <div class="practice-dropdown relative">
           <button
             type="button"
             id="practice-menu-toggle"
-            class="inline-flex min-h-[44px] items-center gap-2 rounded-2xs py-2 transition-colors transition-shadow duration-200 hover:text-[#9DB5C6] hover:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5F806E]"
+            class="inline-flex min-h-[44px] items-center gap-2 rounded-2xs py-2 transition-colors transition-shadow duration-200 hover:text-[#526B5A] hover:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#526B5A]"
             aria-expanded="false"
             aria-controls="practice-menu"
           >
@@ -149,7 +120,7 @@
           </ul>
         </div>
 
-        <a class="rounded-2xs py-2 transition-colors hover:text-[#9DB5C6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9DB5C6]" href="#support">Допомога</a>
+        <a class="rounded-2xs py-2 transition-colors hover:text-[#526B5A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#526B5A]" href="#support">Допомога</a>
         <a class="button button--small transition-colors transition-shadow duration-200 hover:!bg-[#9DB5C6] hover:!border-[#9DB5C6] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5F806E]" href="#mood">Почати</a>
       </nav>
     </div>
@@ -171,8 +142,10 @@
         </div>
         <div class="hero__visual">
           <img
-            src="assets/images/hero_bg.jpg"
+            src="assets/images/hero_bg.webp"
             alt="Спокійний природний краєвид"
+            width="1536"
+            height="1024"
             fetchpriority="high">
         </div>
       </div>
@@ -232,11 +205,11 @@
           <div class="recommendations__heading">
             <div class="recommendations__state">
               <span class="mood-card__icon" aria-hidden="true">☻</span>
-              <h3 id="recommendations-title" aria-live="polite">Тривога</h3>
+              <h3 id="recommendations-title">Тривога</h3>
             </div>
             <span class="recommendations__badge"><span aria-hidden="true">✓</span> Вибрано</span>
           </div>
-          <p class="recommendations__description" id="recommendation-description" aria-live="polite">
+          <p class="recommendations__description" id="recommendation-description" aria-live="polite" aria-atomic="true">
             Автоматичний підбір вправ із візуальним анімованим індикатором фаз дихання (вдих/видих) та таймером для правильного дотримання ритму.
           </p>
           <button
@@ -273,7 +246,7 @@
                   <span class="tool-card__duration"><span aria-hidden="true">◷</span> 4 хв</span>
                 </div>
               </header>
-              <p class="tool-card__recommendation" id="breathing-recommendation" role="status">Рекомендовано для обраного стану</p>
+              <p class="tool-card__recommendation" id="breathing-recommendation">Рекомендовано для обраного стану</p>
               <p class="tool-card__description">Автоматичний підбір вправ із візуальним анімованим індикатором фаз дихання (вдих/видих) та таймером для правильного дотримання ритму.</p>
 
               <div class="breathing-panel">
@@ -310,7 +283,7 @@
                   <span class="tool-card__duration"><span aria-hidden="true">◷</span> 10 хв</span>
                 </div>
               </header>
-              <p class="tool-card__recommendation" id="audio-recommendation" role="status" hidden>Рекомендовано для обраного стану</p>
+              <p class="tool-card__recommendation" id="audio-recommendation" hidden>Рекомендовано для обраного стану</p>
               <p class="tool-card__description">Сеанси аудіо-релаксу зі зручним плеєром (керування відтворенням, пауза, гучність) для зняття емоційного напруження.</p>
 
               <div class="audio-panel">
@@ -424,17 +397,17 @@
           </fieldset>
 
           <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <section class="rounded-lg bg-[#E8EDE6] p-5" aria-labelledby="pause-total-label">
-              <h3 class="text-sm font-medium text-[#526B5A]" id="pause-total-label">Загальна тривалість паузи</h3>
+            <div class="rounded-lg bg-[#E8EDE6] p-5" role="region" aria-labelledby="pause-total-label">
+              <p class="text-sm font-medium leading-[1.2] text-[#526B5A]" id="pause-total-label">Загальна тривалість паузи</p>
               <p class="mt-2 text-3xl font-semibold leading-tight text-[#2D3234]">
-                <output id="pause-total" aria-labelledby="pause-total-label">0</output>
+                <output id="pause-total">0</output>
                 <span class="text-base font-medium text-[#5F6668]">хв</span>
               </p>
-            </section>
-            <section class="rounded-lg border border-[#E6E5E0] bg-[#F2F1ED] p-5" id="pause-summary" aria-labelledby="pause-summary-title" aria-live="polite">
-              <h3 class="font-semibold text-[#2D3234]" id="pause-summary-title">Баланс часу</h3>
+            </div>
+            <div class="rounded-lg border border-[#E6E5E0] bg-[#F2F1ED] p-5" id="pause-summary" role="region" aria-labelledby="pause-summary-title" aria-live="polite">
+              <p class="font-semibold leading-[1.2] text-[#2D3234]" id="pause-summary-title">Баланс часу</p>
               <p class="mt-2 text-sm text-[#5F6668]">Вкажіть доступний час, щоб побачити баланс паузи.</p>
-            </section>
+            </div>
           </div>
 
           <div class="mt-4 min-h-6 text-sm text-[#B75D52]" id="pause-errors" role="alert" aria-live="assertive"></div>
@@ -709,10 +682,12 @@
           <img
             src="assets/images/forest-morning.svg"
             alt="Туманний ліс на світанку"
+            width="800"
+            height="600"
             class="w-full h-64 object-cover transition-transform duration-500 ease-out group-hover:scale-105 cursor-zoom-in"
             loading="lazy"
           />
-          <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#3d4a42]/80 to-transparent p-4 text-sm text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+          <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#3d4a42]/80 to-transparent p-4 text-sm text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
             Відновлення у ранковому лісі
           </span>
         </a>
@@ -726,10 +701,12 @@
           <img
             src="assets/images/quiet-lake.svg"
             alt="Тихе озеро серед пагорбів"
+            width="800"
+            height="600"
             class="w-full h-64 object-cover transition-transform duration-500 ease-out group-hover:scale-105 cursor-zoom-in"
             loading="lazy"
           />
-          <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#3d4a42]/80 to-transparent p-4 text-sm text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+          <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#3d4a42]/80 to-transparent p-4 text-sm text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
             Тиша на березі озера
           </span>
         </a>
@@ -743,10 +720,12 @@
           <img
             src="assets/images/calm-meadow.svg"
             alt="Спокійний луг у м'якому вечірньому світлі"
+            width="800"
+            height="600"
             class="w-full h-64 object-cover transition-transform duration-500 ease-out group-hover:scale-105 cursor-zoom-in"
             loading="lazy"
           />
-          <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#3d4a42]/80 to-transparent p-4 text-sm text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+          <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#3d4a42]/80 to-transparent p-4 text-sm text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
             Релаксація у вечірньому лузі
           </span>
         </a>
@@ -910,11 +889,10 @@
   <script src="js/practice-tools.js" defer></script>
   <script src="js/header.js" defer></script>
   <script src="js/validation.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12" defer></script>
 
-    <script>
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
       new Typed('#typed-text', {
         strings: ['швидка самодопомога', 'тиша і рівновага', 'підтримка щодня'],
         typeSpeed: 50,
@@ -922,53 +900,89 @@
         loop: true,
       });
 
-      new Swiper('.reviews-swiper', {
-        slidesPerView: 1,
-        spaceBetween: 24,
-        loop: true,
-        grabCursor: true,
-        autoplay: {
-          delay: 3500,
-          pauseOnMouseEnter: true,
-          disableOnInteraction: false,
-        },
-        pagination: {
-          el: '.reviews-pagination',
-          clickable: true,
-        },
-        navigation: {
-          nextEl: '.reviews-next',
-          prevEl: '.reviews-prev',
-        },
-        breakpoints: {
-          320: { slidesPerView: 1 },
-          768: { slidesPerView: 2 },
-          1024: { slidesPerView: 3 },
-        },
-      });
+      const pendingScripts = new Map();
+      const loadScript = (src) => {
+        if (pendingScripts.has(src)) return pendingScripts.get(src);
 
-      Fancybox.bind('[data-fancybox="calm-gallery"]', {
-        animated: true,
-        showClass: 'f-fadeIn',
-        hideClass: 'f-fadeOut',
-        Toolbar: {
-          display: {
-            left: ['counter'],
-            middle: [],
-            right: ['close'],
+        const scriptPromise = new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = src;
+          script.onload = resolve;
+          script.onerror = () => {
+            pendingScripts.delete(src);
+            reject(new Error(`Не вдалося завантажити скрипт: ${src}`));
+          };
+          document.body.append(script);
+        });
+
+        pendingScripts.set(src, scriptPromise);
+        return scriptPromise;
+      };
+
+      const reviews = document.querySelector('.reviews-swiper');
+      let swiperInstance = null;
+
+      const initSwiper = () => {
+        if (!reviews || swiperInstance || typeof window.Swiper !== 'function') return;
+        swiperInstance = new Swiper('.reviews-swiper', {
+          slidesPerView: 1,
+          spaceBetween: 24,
+          loop: true,
+          grabCursor: true,
+          autoplay: {
+            delay: 3500,
+            pauseOnMouseEnter: true,
+            disableOnInteraction: true,
           },
-        },
-        Images: {
-          Panzoom: {
-            zoom: true,
-            maxScale: 3,
+          pagination: {
+            el: '.reviews-pagination',
+            clickable: true,
           },
-        },
-        Captions: {
-          type: 'classic',
-        },
+          navigation: {
+            nextEl: '.reviews-next',
+            prevEl: '.reviews-prev',
+          },
+          breakpoints: {
+            320: { slidesPerView: 1 },
+            768: { slidesPerView: 2 },
+            1024: { slidesPerView: 3 },
+          },
+        });
+      };
+
+      if ('IntersectionObserver' in window && reviews) {
+        const swiperObserver = new IntersectionObserver(async ([entry], observer) => {
+          if (!entry.isIntersecting) return;
+          observer.disconnect();
+          await loadScript('https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js');
+          initSwiper();
+        }, { rootMargin: '300px' });
+        swiperObserver.observe(reviews);
+      }
+
+      const gallery = document.querySelector('[data-fancybox="calm-gallery"]')?.closest('.grid');
+      gallery?.addEventListener('click', async (event) => {
+        const link = event.target instanceof Element
+          ? event.target.closest('a[data-fancybox="calm-gallery"]')
+          : null;
+        if (!link) return;
+        event.preventDefault();
+
+        await loadScript('https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js');
+
+        const fancybox = window.Fancybox;
+        if (typeof fancybox?.show !== 'function') {
+          throw new Error('Fancybox завантажився, але API відкриття зображень недоступне.');
+        }
+
+        fancybox.show([{
+          src: link.href,
+          type: 'image',
+          caption: link.dataset.caption,
+        }]);
       });
-    </script>
-  <script src="js/widget.js"></script>
+    });
+  </script>
+  <script src="js/widget.js" defer></script>
 </body>
 </html>

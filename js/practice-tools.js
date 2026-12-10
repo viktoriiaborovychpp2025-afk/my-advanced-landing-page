@@ -106,7 +106,7 @@ breathingStart.addEventListener("click", () => {
   breathingPause.disabled = false;
   renderBreathing();
   stopBreathingInterval();
-  breathingInterval = window.setInterval(renderBreathing, 100);
+  breathingInterval = window.setInterval(renderBreathing, 1000);
 });
 
 breathingPause.addEventListener("click", () => {
@@ -230,6 +230,10 @@ function renderAudio() {
   const elapsedMilliseconds = getAudioElapsed();
   const elapsedSeconds = Math.floor(elapsedMilliseconds / 1000);
   audioProgress.value = String(elapsedSeconds);
+  audioProgress.setAttribute(
+    "aria-valuetext",
+    `${formatClock(elapsedSeconds)} з ${formatClock(audioDuration)}`
+  );
   audioTime.textContent = `${formatClock(elapsedSeconds)} / ${formatClock(audioDuration)}`;
   audioTime.setAttribute(
     "aria-label",
@@ -279,7 +283,7 @@ audioStart.addEventListener("click", async () => {
     setAudioStatus("Відтворюється");
     renderAudio();
     stopAudioInterval();
-    audioInterval = window.setInterval(renderAudio, 100);
+    audioInterval = window.setInterval(renderAudio, 1000);
   } catch (error) {
     audioBusy = false;
     setAudioStatus("Не вдалося запустити аудіо. Спробуйте ще раз.");
@@ -319,7 +323,7 @@ audioPause.addEventListener("click", async () => {
     );
     console.error("Не вдалося призупинити аудіо-релакс:", error);
     if (audioState === "playing") {
-      audioInterval = window.setInterval(renderAudio, 100);
+      audioInterval = window.setInterval(renderAudio, 1000);
     }
   } finally {
     audioBusy = false;

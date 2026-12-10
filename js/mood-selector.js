@@ -84,7 +84,6 @@ function selectEmotion(selectedCard) {
   const practice = practices[selectedPractice];
 
   recommendations.classList.add("is-updating");
-  void recommendations.offsetWidth;
   recommendationTitle.textContent = title;
   recommendationIcon.textContent = icon;
   recommendationDescription.textContent = recommendation.description;
