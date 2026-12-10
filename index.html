@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Спокій розуму — простір для вашого спокою та самопідтримки.">
   <title>Спокій розуму</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/logo.svg">
   <link rel="preload" as="image" href="assets/images/hero_bg.webp" type="image/webp" fetchpriority="high">
   
   <!-- Шрифт завантажується окремо, без @import у CSS -->
@@ -310,14 +311,19 @@
         </ul>
         <figure class="tools__video">
           <div class="tools__video-frame">
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/XSvSvfmohX0"
-              title="Відео YouTube"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
-            ></iframe>
+            <button
+              class="embed-placeholder embed-placeholder--video"
+              type="button"
+              data-embed-src="https://www.youtube-nocookie.com/embed/XSvSvfmohX0"
+              data-embed-title="Відео YouTube"
+              data-embed-allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              data-embed-referrerpolicy="strict-origin-when-cross-origin"
+              data-embed-fullscreen="true"
+              aria-label="Завантажити відео YouTube"
+            >
+              <span class="embed-placeholder__play" aria-hidden="true"></span>
+              <span>Натисніть, щоб завантажити відео</span>
+            </button>
           </div>
         </figure>
       </div>
@@ -862,13 +868,18 @@
           <li><a class="rounded-2xs transition-colors hover:text-[#9DB5C6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9DB5C6]" href="#support">Екстрена підтримка — 103</a></li>
         </ul>
         <figure class="footer-map">
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d5146.478152171394!2d24.0175074!3d49.8379652!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473add7039eca3f9%3A0x6eb72336b867b4ba!2z0J_RgdC40YXQvtC70L7Qs9GW0YfQvdCwINGB0YLRg9C00ZbRjyAi0KbQtdC90YLRgCI!5e0!3m2!1suk!2sua!4v1793728350678!5m2!1suk!2sua"
-            title="Карта Google Maps із розташуванням у Львові"
-            loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-          ></iframe>
+          <button
+            class="embed-placeholder embed-placeholder--map"
+            type="button"
+            data-embed-src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d5146.478152171394!2d24.0175074!3d49.8379652!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473add7039eca3f9%3A0x6eb72336b867b4ba!2z0J_RgdC40YXQvtC70L7Qs9GW0YfQvdCwINGB0YLRg9C00ZbRjyAi0KbQtdC90YLRgCI!5e0!3m2!1suk!2sua!4v1793728350678!5m2!1suk!2sua"
+            data-embed-title="Карта Google Maps із розташуванням у Львові"
+            data-embed-referrerpolicy="strict-origin-when-cross-origin"
+            data-embed-fullscreen="true"
+            aria-label="Завантажити інтерактивну карту Google Maps"
+          >
+            <span class="embed-placeholder__map-icon" aria-hidden="true">⌖</span>
+            <span>Завантажити карту</span>
+          </button>
           <figcaption class="visually-hidden">Інтерактивна карта Google Maps</figcaption>
         </figure>
       </section>
@@ -920,6 +931,25 @@
         pendingScripts.set(src, scriptPromise);
         return scriptPromise;
       };
+
+      document.querySelectorAll(".embed-placeholder[data-embed-src]").forEach((placeholder) => {
+        placeholder.addEventListener("click", () => {
+          const iframe = document.createElement("iframe");
+          iframe.src = placeholder.dataset.embedSrc;
+          iframe.title = placeholder.dataset.embedTitle;
+          iframe.loading = "lazy";
+          iframe.referrerPolicy = placeholder.dataset.embedReferrerpolicy;
+
+          if (placeholder.dataset.embedAllow) {
+            iframe.allow = placeholder.dataset.embedAllow;
+          }
+          if (placeholder.dataset.embedFullscreen === "true") {
+            iframe.allowFullscreen = true;
+          }
+
+          placeholder.replaceWith(iframe);
+        });
+      });
 
       const reviews = document.querySelector('.reviews-swiper');
       let swiperInstance = null;
