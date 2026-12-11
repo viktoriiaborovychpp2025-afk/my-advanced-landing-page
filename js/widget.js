@@ -6,8 +6,9 @@
   const audioCheckbox = document.getElementById("pause-audio");
   const reflectionCheckbox = document.getElementById("pause-reflection");
   const totalOutput = document.getElementById("pause-total");
-  const summary = document.querySelector("#pause-summary p");
+  const summary = document.querySelector("#pause-summary p:last-child");
   const errors = document.getElementById("pause-errors");
+  const saveButton = document.getElementById("pause-save-json");
 
   if (
     !(form instanceof HTMLFormElement)
@@ -19,6 +20,7 @@
     || !(totalOutput instanceof HTMLOutputElement)
     || !(summary instanceof HTMLElement)
     || !(errors instanceof HTMLElement)
+    || !(saveButton instanceof HTMLButtonElement)
   ) {
     console.error("Не вдалося ініціалізувати планувальник паузи: перевірте розмітку.");
     return;
@@ -124,6 +126,43 @@
     event.preventDefault();
     hasAttemptedSubmit = true;
     updatePlanner();
+  });
+
+  saveButton.addEventListener("click", () => {
+    hasAttemptedSubmit = true;
+    updatePlanner();
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const data = {
+      availableMinutes: minutesInput.valueAsNumber,
+      focus: focusSelect.value,
+      practices: [breathingCheckbox, audioCheckbox, reflectionCheckbox]
+        .filter((checkbox) => checkbox.checked)
+        .map((checkbox) => checkbox.value),
+      totalMinutes: Number(totalOutput.value),
+      balance: summary.textContent.trim(),
+      createdAt: new Date().toISOString(),
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], {
+      type: "application/json;charset=utf-8",
+    });
+    const url = URL.createObjectURL(blob);
+    const downloadLink = document.createElement("a");
+
+    downloadLink.href = url;
+    downloadLink.download = "pause-plan.json";
+    document.body.append(downloadLink);
+
+    try {
+      downloadLink.click();
+    } finally {
+      downloadLink.remove();
+      URL.revokeObjectURL(url);
+    }
   });
 
   updatePlanner();
