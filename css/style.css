@@ -316,5 +316,3 @@ a{color:inherit;text-decoration:inherit}
 .embed-placeholder__play,.embed-placeholder__map-icon{display:grid;width:56px;height:56px;place-items:center;border-radius:50%;background:#fff;color:#526B5A;box-shadow:var(--shadow-sm)}
 .embed-placeholder__play::after{width:0;height:0;border-top:9px solid transparent;border-bottom:9px solid transparent;border-left:14px solid currentColor;content:""}
 .embed-placeholder__map-icon{font-size:32px;line-height:1}
-.practice-menu__link svg{width:1.25rem;height:1em;flex:0 0 1.25rem;color:#6F806E}
-.icon{display:block;flex:0 0 auto}
