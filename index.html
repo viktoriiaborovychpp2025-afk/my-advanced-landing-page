@@ -25,10 +25,6 @@
     >
   </noscript>
   <!-- Некритичні vendor-стилі не блокують перший рендер -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
-  <noscript>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  </noscript>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" media="print" onload="this.media='all'">
   <noscript>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
@@ -95,7 +91,9 @@
             aria-controls="practice-menu"
           >
             Інструменти
-            <i class="fa-solid fa-chevron-down practice-chevron text-xs text-[#5F6668] transition-transform" aria-hidden="true"></i>
+            <svg class="practice-chevron text-xs text-[#5F6668] transition-transform" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M5.3 8.3 12 15l6.7-6.7 1.4 1.4-7.4 7.4a1 1 0 0 1-1.4 0l-7.4-7.4z"/>
+            </svg>
           </button>
           <ul
             class="practice-menu w-full rounded-xl bg-white p-2 shadow-md md:w-80 md:p-3"
@@ -104,13 +102,17 @@
           >
             <li>
               <a class="practice-menu__link" href="#tool-breathing">
-                <i class="fa-solid fa-wind" aria-hidden="true"></i>
+                <svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M3 7h12a2.5 2.5 0 1 0-2.5-2.5M2 12h16a2.5 2.5 0 1 1-2.5 2.5M4 17h8"/>
+                </svg>
                 <span>Дихальна вправа</span>
               </a>
             </li>
             <li>
               <a class="practice-menu__link" href="#tool-audio">
-                <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                <svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path fill="currentColor" d="M20.2 14.5A8.5 8.5 0 0 1 9.5 3.8 8.5 8.5 0 1 0 20.2 14.5Z"/>
+                </svg>
                 <span>Аудіо-релакс</span>
               </a>
             </li>
@@ -810,7 +812,10 @@
       <div class="container emergency__inner">
         <div class="emergency__content">
           <h2 class="emergency__title" id="support-title">
-            <i class="fas fa-exclamation-triangle icon" aria-hidden="true"></i>
+            <svg class="icon" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M10.3 4.2a2 2 0 0 1 3.4 0l7.2 12.2a2 2 0 0 1-1.7 3H4.8a2 2 0 0 1-1.7-3z"/>
+              <path fill="#F2F1ED" d="M11 8h2v5h-2zm0 6h2v2h-2z"/>
+            </svg>
             Кризова підтримка та прямий зв'язок
           </h2>
           <p class="emergency__description">
@@ -819,7 +824,9 @@
           <div class="emergency__actions">
             <a class="button transition-colors transition-shadow duration-200 hover:!bg-[#9DB5C6] hover:!border-[#9DB5C6] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5F806E]" href="#mood">Почати</a>
             <a class="emergency__action emergency__action--phone transition-colors transition-shadow duration-200 hover:!bg-[#F2F1ED] hover:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5F806E]" href="tel:103" aria-label="Зателефонувати до швидкої медичної допомоги за номером 103">
-              <i class="fas fa-phone-alt icon" aria-hidden="true"></i>
+              <svg class="icon" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .6 3.6 1 1 0 0 1-.2 1z"/>
+              </svg>
               Екстрена допомога: 103
             </a>
           </div>
