@@ -233,6 +233,92 @@
           <p>Динамічні дихальні вправи та сеанси аудіо-релаксу.</p>
         </div>
 
+        <section class="section pause-planner" id="pause-planner" aria-labelledby="pause-title">
+          <div class="section__heading">
+            <p class="eyebrow">Час для себе</p>
+            <h2 id="pause-title">Пауза для себе</h2>
+            <p>Оберіть доступний час і практики, щоб спланувати спокійну паузу для відновлення.</p>
+          </div>
+
+          <form class="mx-auto max-w-3xl rounded-xl border border-[#E6E5E0] bg-white p-5 shadow-sm sm:p-8" aria-labelledby="pause-title">
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+              <div>
+                <label class="mb-2 block font-medium text-[#2D3234]" for="pause-minutes">Скільки хвилин у вас є?</label>
+                <div class="flex items-center gap-3">
+                  <input
+                    class="min-h-11 w-full rounded-lg border border-[#E6E5E0] bg-[#F2F1ED] px-4 py-2 text-[#2D3234] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9DB5C6]"
+                    id="pause-minutes"
+                    name="available-minutes"
+                    type="number"
+                    min="1"
+                    max="1440"
+                    step="1"
+                    inputmode="numeric"
+                    required
+                    aria-describedby="pause-minutes-help pause-errors pause-summary"
+                  >
+                  <span class="shrink-0 text-[#5F6668]" aria-hidden="true">хв</span>
+                </div>
+                <p class="mt-2 text-sm text-[#5F6668]" id="pause-minutes-help">Вкажіть ціле число хвилин від 1 до 1440.</p>
+              </div>
+
+              <div>
+                <label class="mb-2 block font-medium text-[#2D3234]" for="pause-focus">На чому хочете зосередитися?</label>
+                <select
+                  class="min-h-11 w-full rounded-lg border border-[#E6E5E0] bg-[#F2F1ED] px-4 py-2 text-[#2D3234] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9DB5C6]"
+                  id="pause-focus"
+                  name="focus"
+                  required
+                  aria-describedby="pause-errors"
+                >
+                  <option value="" selected disabled>Оберіть емоційний фокус</option>
+                  <option value="anxiety">Тривога</option>
+                  <option value="stress">Стрес</option>
+                  <option value="fatigue">Втома</option>
+                  <option value="sadness">Смуток</option>
+                </select>
+              </div>
+            </div>
+
+            <fieldset class="mt-8">
+              <legend class="mb-4 font-semibold text-[#2D3234]">Оберіть практики для паузи</legend>
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <label class="flex min-h-14 cursor-pointer items-center gap-3 rounded-lg border border-[#E6E5E0] bg-[#F2F1ED] px-4 py-3 transition-colors hover:bg-[#E8EDE6]">
+                  <input class="h-5 w-5 shrink-0 accent-[#526B5A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9DB5C6]" id="pause-breathing" name="practices" type="checkbox" value="breathing">
+                  <span class="flex-1 text-[#2D3234]">Дихальна практика</span>
+                  <span class="shrink-0 text-sm text-[#5F6668]">+4 хв</span>
+                </label>
+                <label class="flex min-h-14 cursor-pointer items-center gap-3 rounded-lg border border-[#E6E5E0] bg-[#F2F1ED] px-4 py-3 transition-colors hover:bg-[#E9EFF5]">
+                  <input class="h-5 w-5 shrink-0 accent-[#526B5A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9DB5C6]" id="pause-audio" name="practices" type="checkbox" value="audio">
+                  <span class="flex-1 text-[#2D3234]">Аудіо-релакс</span>
+                  <span class="shrink-0 text-sm text-[#5F6668]">+10 хв</span>
+                </label>
+                <label class="flex min-h-14 cursor-pointer items-center gap-3 rounded-lg border border-[#E6E5E0] bg-[#F2F1ED] px-4 py-3 transition-colors hover:bg-[#E8EDE6] sm:col-span-2">
+                  <input class="h-5 w-5 shrink-0 accent-[#526B5A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9DB5C6]" id="pause-reflection" name="practices" type="checkbox" value="reflection">
+                  <span class="flex-1 text-[#2D3234]">Тиша та фіксація відчуттів</span>
+                  <span class="shrink-0 text-sm text-[#5F6668]">+3 хв</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div class="rounded-lg bg-[#E8EDE6] p-5" role="region" aria-labelledby="pause-total-label">
+                <p class="text-sm font-medium leading-[1.2] text-[#526B5A]" id="pause-total-label">Загальна тривалість паузи</p>
+                <p class="mt-2 text-3xl font-semibold leading-tight text-[#2D3234]">
+                  <output id="pause-total">0</output>
+                  <span class="text-base font-medium text-[#5F6668]">хв</span>
+                </p>
+              </div>
+              <div class="rounded-lg border border-[#E6E5E0] bg-[#F2F1ED] p-5" id="pause-summary" role="region" aria-labelledby="pause-summary-title" aria-live="polite">
+                <p class="font-semibold leading-[1.2] text-[#2D3234]" id="pause-summary-title">Баланс часу</p>
+                <p class="mt-2 text-sm text-[#5F6668]">Вкажіть доступний час, щоб побачити баланс паузи.</p>
+              </div>
+            </div>
+
+            <div class="mt-4 min-h-6 text-sm text-[#B75D52]" id="pause-errors" role="alert" aria-live="assertive"></div>
+          </form>
+        </section>
+
         <ul class="tools__grid grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-2">
           <li>
             <article class="tool-card tool-card--breathing" id="tool-breathing" aria-labelledby="tool-breath-title">
@@ -328,94 +414,6 @@
             </button>
           </div>
         </figure>
-      </div>
-    </section>
-
-    <section class="section" id="pause-planner" aria-labelledby="pause-title">
-      <div class="container">
-        <div class="section__heading">
-          <p class="eyebrow">Час для себе</p>
-          <h2 id="pause-title">Пауза для себе</h2>
-          <p>Оберіть доступний час і практики, щоб спланувати спокійну паузу для відновлення.</p>
-        </div>
-
-        <form class="mx-auto max-w-3xl rounded-xl border border-[#E6E5E0] bg-white p-5 shadow-sm sm:p-8" aria-labelledby="pause-title">
-          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-            <div>
-              <label class="mb-2 block font-medium text-[#2D3234]" for="pause-minutes">Скільки хвилин у вас є?</label>
-              <div class="flex items-center gap-3">
-                <input
-                  class="min-h-11 w-full rounded-lg border border-[#E6E5E0] bg-[#F2F1ED] px-4 py-2 text-[#2D3234] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9DB5C6]"
-                  id="pause-minutes"
-                  name="available-minutes"
-                  type="number"
-                  min="1"
-                  max="1440"
-                  step="1"
-                  inputmode="numeric"
-                  required
-                  aria-describedby="pause-minutes-help pause-errors pause-summary"
-                >
-                <span class="shrink-0 text-[#5F6668]" aria-hidden="true">хв</span>
-              </div>
-              <p class="mt-2 text-sm text-[#5F6668]" id="pause-minutes-help">Вкажіть ціле число хвилин від 1 до 1440.</p>
-            </div>
-
-            <div>
-              <label class="mb-2 block font-medium text-[#2D3234]" for="pause-focus">На чому хочете зосередитися?</label>
-              <select
-                class="min-h-11 w-full rounded-lg border border-[#E6E5E0] bg-[#F2F1ED] px-4 py-2 text-[#2D3234] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9DB5C6]"
-                id="pause-focus"
-                name="focus"
-                required
-                aria-describedby="pause-errors"
-              >
-                <option value="" selected disabled>Оберіть емоційний фокус</option>
-                <option value="anxiety">Тривога</option>
-                <option value="stress">Стрес</option>
-                <option value="fatigue">Втома</option>
-                <option value="sadness">Смуток</option>
-              </select>
-            </div>
-          </div>
-
-          <fieldset class="mt-8">
-            <legend class="mb-4 font-semibold text-[#2D3234]">Оберіть практики для паузи</legend>
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <label class="flex min-h-14 cursor-pointer items-center gap-3 rounded-lg border border-[#E6E5E0] bg-[#F2F1ED] px-4 py-3 transition-colors hover:bg-[#E8EDE6]">
-                <input class="h-5 w-5 shrink-0 accent-[#526B5A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9DB5C6]" id="pause-breathing" name="practices" type="checkbox" value="breathing">
-                <span class="flex-1 text-[#2D3234]">Дихальна практика</span>
-                <span class="shrink-0 text-sm text-[#5F6668]">+4 хв</span>
-              </label>
-              <label class="flex min-h-14 cursor-pointer items-center gap-3 rounded-lg border border-[#E6E5E0] bg-[#F2F1ED] px-4 py-3 transition-colors hover:bg-[#E9EFF5]">
-                <input class="h-5 w-5 shrink-0 accent-[#526B5A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9DB5C6]" id="pause-audio" name="practices" type="checkbox" value="audio">
-                <span class="flex-1 text-[#2D3234]">Аудіо-релакс</span>
-                <span class="shrink-0 text-sm text-[#5F6668]">+10 хв</span>
-              </label>
-              <label class="flex min-h-14 cursor-pointer items-center gap-3 rounded-lg border border-[#E6E5E0] bg-[#F2F1ED] px-4 py-3 transition-colors hover:bg-[#E8EDE6] sm:col-span-2">
-                <input class="h-5 w-5 shrink-0 accent-[#526B5A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9DB5C6]" id="pause-reflection" name="practices" type="checkbox" value="reflection">
-                <span class="flex-1 text-[#2D3234]">Тиша та фіксація відчуттів</span>
-                <span class="shrink-0 text-sm text-[#5F6668]">+3 хв</span>
-              </label>
-            </div>
-          </fieldset>
-
-          <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div class="rounded-lg bg-[#E8EDE6] p-5" role="region" aria-labelledby="pause-total-label">
-              <p class="text-sm font-medium leading-[1.2] text-[#526B5A]" id="pause-total-label">Загальна тривалість паузи</p>
-              <p class="mt-2 text-3xl font-semibold leading-tight text-[#2D3234]">
-                <output id="pause-total">0</output>
-                <span class="text-base font-medium text-[#5F6668]">хв</span>
-              </p>
-            </div>
-            <div class="rounded-lg border border-[#E6E5E0] bg-[#F2F1ED] p-5" id="pause-summary" role="region" aria-labelledby="pause-summary-title" aria-live="polite">
-              <p class="font-semibold leading-[1.2] text-[#2D3234]" id="pause-summary-title">Баланс часу</p>
-              <p class="mt-2 text-sm text-[#5F6668]">Вкажіть доступний час, щоб побачити баланс паузи.</p>
-            </div>
-          </div>
-
-          <div class="mt-4 min-h-6 text-sm text-[#B75D52]" id="pause-errors" role="alert" aria-live="assertive"></div>
-        </form>
       </div>
     </section>
 
