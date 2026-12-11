@@ -8,7 +8,7 @@
   const totalOutput = document.getElementById("pause-total");
   const summary = document.querySelector("#pause-summary p:last-child");
   const errors = document.getElementById("pause-errors");
-  const saveButton = document.getElementById("pause-save-json");
+  const saveTextButton = document.getElementById("pause-save-txt");
 
   if (
     !(form instanceof HTMLFormElement)
@@ -20,7 +20,7 @@
     || !(totalOutput instanceof HTMLOutputElement)
     || !(summary instanceof HTMLElement)
     || !(errors instanceof HTMLElement)
-    || !(saveButton instanceof HTMLButtonElement)
+    || !(saveTextButton instanceof HTMLButtonElement)
   ) {
     console.error("Не вдалося ініціалізувати планувальник паузи: перевірте розмітку.");
     return;
@@ -116,6 +116,35 @@
     updatePlanner();
   }
 
+  function validateBeforeSave() {
+    hasAttemptedSubmit = true;
+    updatePlanner();
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return false;
+    }
+
+    return true;
+  }
+
+  function downloadFile(content, type, filename) {
+    const blob = new Blob([content], { type });
+    const url = URL.createObjectURL(blob);
+    const downloadLink = document.createElement("a");
+
+    downloadLink.href = url;
+    downloadLink.download = filename;
+    document.body.append(downloadLink);
+
+    try {
+      downloadLink.click();
+    } finally {
+      downloadLink.remove();
+      URL.revokeObjectURL(url);
+    }
+  }
+
   form.addEventListener("input", handleFormChange);
   form.addEventListener("change", handleFormChange);
   form.addEventListener("invalid", () => {
@@ -128,41 +157,32 @@
     updatePlanner();
   });
 
-  saveButton.addEventListener("click", () => {
-    hasAttemptedSubmit = true;
-    updatePlanner();
+  saveTextButton.addEventListener("click", () => {
+    if (!validateBeforeSave()) return;
 
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
+    const selectedPractices = [
+      { checkbox: breathingCheckbox, name: "Дихальна практика", duration: 4 },
+      { checkbox: audioCheckbox, name: "Аудіо-релакс", duration: 10 },
+      { checkbox: reflectionCheckbox, name: "Тиша та фіксація відчуттів", duration: 3 },
+    ]
+      .filter(({ checkbox }) => checkbox.checked)
+      .map(({ name, duration }) => `- ${name} — ${duration} хв`);
+    const textContent = [
+      "План паузи — Спокій розуму",
+      `Дата і час створення: ${new Date().toLocaleString("uk-UA", {
+        dateStyle: "long",
+        timeStyle: "short",
+      })}`,
+      `Доступний час: ${minutesInput.value.trim()} хв`,
+      `Емоційний фокус: ${focusSelect.selectedOptions[0].textContent.trim()}`,
+      "Обрані практики:",
+      selectedPractices.length ? selectedPractices.join("\n") : "- Не обрано",
+      `Загальна тривалість паузи: ${totalOutput.value} хв`,
+      "Підсумок / баланс часу:",
+      summary.textContent.trim(),
+    ].join("\n");
 
-    const data = {
-      availableMinutes: minutesInput.valueAsNumber,
-      focus: focusSelect.value,
-      practices: [breathingCheckbox, audioCheckbox, reflectionCheckbox]
-        .filter((checkbox) => checkbox.checked)
-        .map((checkbox) => checkbox.value),
-      totalMinutes: Number(totalOutput.value),
-      balance: summary.textContent.trim(),
-      createdAt: new Date().toISOString(),
-    };
-    const blob = new Blob([JSON.stringify(data, null, 2)], {
-      type: "application/json;charset=utf-8",
-    });
-    const url = URL.createObjectURL(blob);
-    const downloadLink = document.createElement("a");
-
-    downloadLink.href = url;
-    downloadLink.download = "pause-plan.json";
-    document.body.append(downloadLink);
-
-    try {
-      downloadLink.click();
-    } finally {
-      downloadLink.remove();
-      URL.revokeObjectURL(url);
-    }
+    downloadFile(textContent, "text/plain;charset=utf-8", "pause-plan.txt");
   });
 
   updatePlanner();
